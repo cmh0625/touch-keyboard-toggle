@@ -1,5 +1,5 @@
 @echo off
-rem Build TouchKeyboardToggle 1.0.0 (archived version)
+rem Build TouchKeyboardToggle.exe with the in-box .NET Framework compiler.
 rem /codepage:65001 keeps the Chinese strings intact (sources are UTF-8).
 setlocal
 cd /d "%~dp0"
@@ -11,7 +11,7 @@ if not exist "%CSC%" set CSC=%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe
   /win32icon:app.ico ^
   /win32manifest:app.manifest ^
   /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll ^
-  TouchKeyboardToggle.cs
+  TouchKeyboardToggle.cs AssemblyInfo.cs
 
 if errorlevel 1 (
   echo BUILD FAILED
